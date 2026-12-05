@@ -41,6 +41,10 @@
                 Category="Compiler" Default="true"
                 Description="Compile C++ sources with exception support (-fexceptions). On by default — RXDK's C++ runtime supports real DWARF exceptions on the console. Set to false (-fno-exceptions) to drop the EH tables when a title never throws." />
 
+  <BoolProperty Name="RxdkBuiltins" DisplayName="C Library Functions as Builtins"
+                Category="Compiler" Default="false"
+                Description="Let the compiler expand sqrtf, fabsf, memcpy, memset and other C library calls inline (drops -ffreestanding -fno-builtin). Off by default, so titles build as they always have. Much faster in math-heavy code, but the title must be hosted C/C++: in C++ main returns int (not the XDK's void main), and the title must not define C library functions itself." />
+
   <EnumProperty Name="RxdkCppStandard" DisplayName="C++ Language Standard"
                 Category="Compiler" Default="c++23"
                 Description="The C++ language standard (-std) for this project's C++ sources. RXDK's libc++ gates C++20/23 features on the standard, so pick the one your code needs.">

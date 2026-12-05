@@ -187,6 +187,8 @@
             if (!string.IsNullOrWhiteSpace(cpp)) add("cppStandard", "\"" + esc(cpp.Trim()) + "\"");
             var exc = M("Exceptions");
             if (!string.IsNullOrWhiteSpace(exc)) add("exceptions", exc.Trim().ToLowerInvariant() == "true" ? "true" : "false");
+            var bi = M("Builtins");
+            if (!string.IsNullOrWhiteSpace(bi)) add("builtins", bi.Trim().ToLowerInvariant() == "true" ? "true" : "false");
             var incr = M("Incremental");
             if (!string.IsNullOrWhiteSpace(incr)) add("incremental", incr.Trim().ToLowerInvariant() == "true" ? "true" : "false");
             var prefs = split(M("ProjectReferences"));
@@ -333,6 +335,7 @@
         <Defines>$(RxdkResolvedDefines)</Defines>
         <CppStandard>$(RxdkCppStandard)</CppStandard>
         <Exceptions>$(RxdkExceptions)</Exceptions>
+        <Builtins>$(RxdkBuiltins)</Builtins>
         <Incremental>$(RxdkIncrementalBuild)</Incremental>
         <ProjectReferences>$(RxdkProjectReferences);@(ProjectReference->'%(RelativeDir)')</ProjectReferences>
         <DeployPaths>$(RxdkDeployPaths)</DeployPaths>

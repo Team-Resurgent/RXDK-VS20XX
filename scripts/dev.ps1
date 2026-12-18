@@ -10,7 +10,7 @@
   smoke-test the DAP adapter, build the VSIX, and (re)generate a debug launch config.
 
 .EXAMPLE
-  ./scripts/dev.ps1 status              # show kit IP, tool/SDK/Zig status, engine files
+  ./scripts/dev.ps1 status              # show kit IP, tool/SDK/LLVM status, engine files
   ./scripts/dev.ps1 publish             # rebuild Rxdk.Cli + Rxdk.Dap -> ProgramData\RXDK\engine
   ./scripts/dev.ps1 samples             # msbuild the sample .vcxproj solution
   ./scripts/dev.ps1 deploy -Sample Game # build+deploy a sample to the kit
@@ -313,7 +313,7 @@ function Show-Status {
         Write-Host ""
         & $Cli sdk-status
         Write-Host ""
-        & $Cli zig-status
+        & $Cli llvm-status
     }
     else {
         Warn "Rxdk.Cli.exe not found in $EngineDir - run: ./scripts/dev.ps1 publish"

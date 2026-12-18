@@ -132,9 +132,6 @@ fixed.
   re-run both.
 
 ### Build and distribution
-- **Build-graph gap:** `zig build libxonline` does not rebuild libuix (it is a
-  separate archive), and a plain `zig build` misses the subsystem libs. This
-  matters for the distribution.
 - **Publish a full Debug + ReleaseSmall library distribution.**
 
 ### Host tools

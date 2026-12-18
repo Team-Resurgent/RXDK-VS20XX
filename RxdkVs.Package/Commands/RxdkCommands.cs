@@ -1240,6 +1240,8 @@ namespace RxdkVs.Package.Commands
         // Platform.props and a version stamp matching this extension's version. Existence alone is
         // not enough: an older RXDK VSIX may have left a stale platform (e.g. missing the folded-in
         // IntelliSense props) — that must be refreshed, not mistaken for "already installed".
+        // The RXDK Application Type beside it (<VC>\v1xx\Application Type\RXDK, which RXDK projects
+        // load through ApplicationType=RXDK and which carries Rxdk.MsBuild.dll) must be current too.
         private static bool IsXboxPlatformCurrent()
         {
             try
@@ -1248,28 +1250,34 @@ namespace RxdkVs.Package.Commands
                 if (dests.Count == 0) return false;
                 var version = GetExtensionVersion();
                 return dests.All(d =>
-                    File.Exists(Path.Combine(d, "Platform.props")) &&
-                    string.Equals(ReadPlatformStamp(d), version, StringComparison.OrdinalIgnoreCase));
+                {
+                    var appType = Path.Combine(
+                        Path.GetDirectoryName(Path.GetDirectoryName(d)) ?? "", "Application Type", "RXDK");
+                    return File.Exists(Path.Combine(d, "Platform.props")) &&
+                        string.Equals(ReadStamp(d, "RxdkPlatform.version"), version, StringComparison.OrdinalIgnoreCase) &&
+                        File.Exists(Path.Combine(appType, "Current", "Rxdk.MsBuild.dll")) &&
+                        string.Equals(ReadStamp(appType, "RxdkApplicationType.version"), version, StringComparison.OrdinalIgnoreCase);
+                });
             }
             catch { return false; }
         }
 
         // True when the VS-side prerequisites are all present: the .NET 8 runtime, the MSVC v143
-        // C++ tools, and a current 'Xbox' MSBuild platform. The tool window uses this (together with
-        // the CLI component versions) to hide the "Install Prerequisites" button once setup is
-        // complete — e.g. after the standalone installer has run. Marketplace-installed users, who
-        // have none of this yet, still see the button.
+        // C++ tools, and a current 'Xbox' MSBuild platform + RXDK Application Type. The tool window
+        // uses this (together with the CLI component versions) to hide the "Install Prerequisites"
+        // button once setup is complete — e.g. after the standalone installer has run.
+        // Marketplace-installed users, who have none of this yet, still see the button.
         public static bool VsSidePrerequisitesInstalled()
             => HasDotNet8() && HasVc143() && IsXboxPlatformCurrent();
 
         // Version this extension ships (from its manifest). Shared with the components gate.
         private static string GetExtensionVersion() => Services.ExtensionInfo.GetVersion();
 
-        private static string ReadPlatformStamp(string dest)
+        private static string ReadStamp(string dir, string stampFile)
         {
             try
             {
-                var f = Path.Combine(dest, "RxdkPlatform.version");
+                var f = Path.Combine(dir, stampFile);
                 return File.Exists(f) ? File.ReadAllText(f).Trim() : null;
             }
             catch { return null; }

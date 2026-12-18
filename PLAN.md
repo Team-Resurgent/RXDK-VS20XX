@@ -21,7 +21,7 @@ work and are reused unchanged:
 1. **Host tools** — cross-platform .NET, downloaded at runtime into `…/RXDK/tools`.
    They implement xbdm networking, XISO packing, and PDB symbols. **The port does not
    touch these.**
-2. **Toolchain + SDK** — Zig compiler + headers/libs cloned from RXDK-SDK, driven by
+2. **Toolchain + SDK** — LLVM toolchain (clang/lld) + headers/libs cloned from RXDK-SDK, driven by
    `rxdk.project.json` (the stable project contract, reused verbatim).
 
 What we re-implement in C# is only the **orchestration** (which exes to spawn, with
@@ -65,11 +65,11 @@ two runtimes coexist in the repo.
 
 | RXDK-VSCode source | VS port target | Notes |
 |---|---|---|
-| `xboxBuild.ts`, `buildRunner.ts`, `optimizeMode.ts` | `Rxdk.Engine` build | Zig invocation + args |
+| `xboxBuild.ts`, `buildRunner.ts`, `optimizeMode.ts` | `Rxdk.Engine` build | clang/lld invocation + args |
 | `xboxDeploy.ts`, `imageBuild.ts`, `packXiso.ts` | `Rxdk.Engine` deploy | orchestrate imagebld/xdvdfs/xbcp |
 | `xboxLaunch.ts` | `Rxdk.Engine` launch | xbox-launch, reboot, DXT |
 | `projectTypes.ts`, `sdkPath.ts`, `xboxSdkPaths.ts` | `Rxdk.Engine` model | parse `rxdk.project.json` |
-| `hostTools.ts`, `sdkStaging.ts`, `zigRuntime.ts`, `dotnetRuntime.ts`, `prerequisites*.ts` | `Rxdk.Engine` bootstrap | same download URLs/layout |
+| `hostTools.ts`, `sdkStaging.ts`, `llvmRuntime.ts`, `dotnetRuntime.ts`, `prerequisites*.ts` | `Rxdk.Engine` bootstrap | same download URLs/layout |
 | `cli.ts` | `Rxdk.Cli` | subcommands: build/deploy/run/reboot |
 | `debug/debugSession.ts` (1361 LOC), `bridgeClient.ts` | `Rxdk.Dap` | **largest single port** |
 | `vscodeGenerator.ts` | `tasks.vs.json`/`launch.vs.json` generator | in VSIX |
@@ -90,8 +90,8 @@ Prove the two levers manually before building anything:
   research. Validate on both VS 2022 and a VS 2026 preview.
 
 ### Phase 1 — Engine + CLI (build / deploy / run)
-- `Rxdk.Engine`: port project-model parsing, Zig build, imagebld/xdvdfs/xbcp deploy,
-  xbox-launch run, and the bootstrap (Zig/.NET/SDK/host-tools download).
+- `Rxdk.Engine`: port project-model parsing, clang/lld build, imagebld/xdvdfs/xbcp deploy,
+  xbox-launch run, and the bootstrap (LLVM/.NET/SDK/host-tools download).
 - `Rxdk.Cli`: subcommands mirroring `cli.ts`.
 - Verify on hardware against a real devkit, parity with the VSCode build output.
 

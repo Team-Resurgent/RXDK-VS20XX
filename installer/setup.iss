@@ -3,11 +3,12 @@
 ; One-stop setup so first use of the extension needs zero prerequisite steps:
 ;   1. Ensures the .NET 8 Desktop Runtime (the RXDK engine is framework-dependent net8).
 ;   2. Stages the RXDK engine to C:\ProgramData\RXDK\engine.
-;   3. Runs the engine's install-zig / install-tools / install-sdk / install-docs verbs so
-;      Zig, the host tools, the SDK and the docs are all present before VS opens. The XDK
+;   3. Runs the engine's install-llvm / install-tools / install-sdk / install-docs verbs so
+;      the LLVM toolchain, host tools, SDK and docs are all present before VS opens. The XDK
 ;      sample suite (install-samples) is optional -- an opt-out task checkbox, checked by default.
-;   4. Installs the RXDK "Xbox" MSBuild platform into every VS 2022+ install (with the
-;      RxdkPlatform.version stamp the extension checks) so Xbox projects load and build.
+;   4. Installs the RXDK "Xbox" MSBuild platform and the RXDK MSBuild Application Type into
+;      every VS 2022+ install (with the RxdkPlatform.version / RxdkApplicationType.version stamps
+;      the extension checks) so Xbox projects load and build.
 ;   5. Adds the MSVC v143 C++ build tools if they're missing (via the VS Installer).
 ;   6. Installs the extension VSIX into VS.
 ;
@@ -82,11 +83,13 @@ Name: "samples"; Description: "Install the RXDK sample suite (large download)"; 
 Source: "{#PayloadDir}\engine\*"; DestDir: "{code:RxdkRoot}\engine"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; The custom Xbox MSBuild platform, staged here and copied into each VS install in code.
 Source: "{#PayloadDir}\platform\*"; DestDir: "{app}\platform"; Flags: ignoreversion recursesubdirs createallsubdirs
+; The RXDK MSBuild Application Type (props/targets + Rxdk.MsBuild.dll), copied beside it in code.
+Source: "{#PayloadDir}\apptype\*"; DestDir: "{app}\apptype"; Flags: ignoreversion recursesubdirs createallsubdirs
 ; The extension VSIX, installed via VSIXInstaller in [Run].
 Source: "{#PayloadDir}\{#VsixFileName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
-; No env-var writes (the RXDK / RXDK_ZIG env vars stay honored only as an override for non-standard
+; No env-var writes (the RXDK env var stays honored only as an override for non-standard
 ; installs). Instead the chosen RXDK root is recorded in the registry so the build toolset
 ; (Rxdk.MsBuild.props $(Registry:) + RxdkToolTask) and the engine (RxdkPaths) find a custom location
 ; without an env var. A plain-VSIX / VS Code install writes no key and both fall back to
@@ -349,13 +352,22 @@ begin
   Log('engine ' + Verb + ' exit ' + IntToStr(Code));
 end;
 
+{ <VC>\v1xx\Application Type\RXDK for a <VC>\v1xx\Platforms\Xbox platform dest. }
+function AppTypeDestFor(const PlatformDest: String): String;
+begin
+  Result := AddBackslash(ExtractFileDir(ExtractFileDir(PlatformDest))) + 'Application Type\RXDK';
+end;
+
+{ Installs the 'Xbox' platform and the RXDK Application Type into every VS toolset, with the
+  same version stamps the extension's Install Prerequisites writes (it checks both). }
 procedure InstallXboxPlatform;
 var
   Dests: TArrayOfString;
   I, Code: Integer;
-  Src, Dest: String;
+  Src, AppTypeSrc, Dest, AppTypeDest: String;
 begin
   Src := ExpandConstant('{app}\platform');
+  AppTypeSrc := ExpandConstant('{app}\apptype');
   if not DirExists(Src) then Exit;
   if FindXboxPlatformDests(Dests) = 0 then
   begin
@@ -369,6 +381,14 @@ begin
     ForceDirectories(Dest);
     Exec(ExpandConstant('{cmd}'), '/C robocopy "' + Src + '" "' + Dest + '" /E /NFL /NDL /NJH /NJS /R:1 /W:1 >nul', '', SW_HIDE, ewWaitUntilTerminated, Code);
     SaveStringToFile(AddBackslash(Dest) + 'RxdkPlatform.version', '{#MyAppVersion}', False);
+    if DirExists(AppTypeSrc) then
+    begin
+      AppTypeDest := AppTypeDestFor(Dest);
+      ProgressPage.SetText('Installing the RXDK build integration...', AppTypeDest);
+      ForceDirectories(AppTypeDest);
+      Exec(ExpandConstant('{cmd}'), '/C robocopy "' + AppTypeSrc + '" "' + AppTypeDest + '" /E /NFL /NDL /NJH /NJS /R:1 /W:1 >nul', '', SW_HIDE, ewWaitUntilTerminated, Code);
+      SaveStringToFile(AddBackslash(AppTypeDest) + 'RxdkApplicationType.version', '{#MyAppVersion}', False);
+    end;
   end;
 end;
 
@@ -429,7 +449,7 @@ begin
     try
       EnsureDotNet8;
       InstallXboxPlatform;
-      RunEngineVerb('install-zig');
+      RunEngineVerb('install-llvm');
       RunEngineVerb('install-tools');
       RunEngineVerb('install-sdk');
       RunEngineVerb('install-docs');
@@ -463,7 +483,10 @@ var
 begin
   if FindXboxPlatformDests(Dests) = 0 then Exit;
   for I := 0 to GetArrayLength(Dests) - 1 do
+  begin
     if DirExists(Dests[I]) then DelTree(Dests[I], True, True, True);
+    if DirExists(AppTypeDestFor(Dests[I])) then DelTree(AppTypeDestFor(Dests[I]), True, True, True);
+  end;
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

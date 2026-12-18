@@ -2,7 +2,7 @@
 <VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
   <TemplateData>
     <Name>Original Xbox Video Player</Name>
-    <Description>Streams an .xmv movie with libxmv and plays its audio through DirectSound - embeds dsstdfx.bin into the XBE and deploys the video alongside it. Builds with the RXDK clean-room Zig toolchain.</Description>
+    <Description>Streams an .xmv movie with libxmv and plays its audio through DirectSound - embeds dsstdfx.bin into the XBE and deploys the video alongside it. Builds with the RXDK LLVM toolchain.</Description>
     <Icon>Icon.png</Icon>
     <ProjectType>VC</ProjectType>
     <ProjectSubType></ProjectSubType>

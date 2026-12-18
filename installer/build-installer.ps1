@@ -105,10 +105,19 @@ $engineSrc = Join-Path $vsixExtract 'tools'
 if (-not (Test-Path -LiteralPath $engineSrc)) { throw "The VSIX has no bundled engine under tools\ ($engineSrc). Ensure BundleEngine was not disabled." }
 $engineDest = Join-Path $PayloadDir 'engine'
 Copy-Item -LiteralPath $engineSrc -Destination $engineDest -Recurse -Force
-Remove-Item -LiteralPath $vsixExtract -Recurse -Force
 if (-not (Test-Path -LiteralPath (Join-Path $engineDest 'Rxdk.Cli.exe'))) {
     throw "Staged engine is missing Rxdk.Cli.exe ($engineDest)."
 }
+
+# 2b) the RXDK MSBuild Application Type (props/targets/rules + Rxdk.MsBuild.dll), also from the
+#     VSIX, so the installer puts the same build integration into VS as the extension's own
+#     Install Prerequisites does. RXDK projects set ApplicationType=RXDK and need it to load.
+$appTypeSrc = Join-Path $vsixExtract 'ApplicationType\RXDK'
+if (-not (Test-Path -LiteralPath (Join-Path $appTypeSrc 'Current\Rxdk.MsBuild.dll'))) {
+    throw "The VSIX has no RXDK Application Type with Rxdk.MsBuild.dll ($appTypeSrc)."
+}
+Copy-Item -LiteralPath $appTypeSrc -Destination (Join-Path $PayloadDir 'apptype') -Recurse -Force
+Remove-Item -LiteralPath $vsixExtract -Recurse -Force
 
 # 3) the Xbox MSBuild platform
 $platformSrc = Join-Path $RepoRoot 'RxdkVs.Package\VcPlatform\Platforms\Xbox'

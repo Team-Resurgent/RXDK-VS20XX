@@ -69,7 +69,7 @@ two runtimes coexist in the repo.
 | `xboxDeploy.ts`, `imageBuild.ts`, `packXiso.ts` | `Rxdk.Engine` deploy | orchestrate imagebld/xdvdfs/xbcp |
 | `xboxLaunch.ts` | `Rxdk.Engine` launch | xbox-launch, reboot, DXT |
 | `projectTypes.ts`, `sdkPath.ts`, `xboxSdkPaths.ts` | `Rxdk.Engine` model | parse `rxdk.project.json` |
-| `hostTools.ts`, `sdkStaging.ts`, `zigRuntime.ts`, `dotnetRuntime.ts`, `prerequisites*.ts` | `Rxdk.Engine` bootstrap | same download URLs/layout |
+| `hostTools.ts`, `sdkStaging.ts`, `llvmRuntime.ts`, `dotnetRuntime.ts`, `prerequisites*.ts` | `Rxdk.Engine` bootstrap | same download URLs/layout |
 | `cli.ts` | `Rxdk.Cli` | subcommands: build/deploy/run/reboot |
 | `debug/debugSession.ts` (1361 LOC), `bridgeClient.ts` | `Rxdk.Dap` | **largest single port** |
 | `vscodeGenerator.ts` | `tasks.vs.json`/`launch.vs.json` generator | in VSIX |

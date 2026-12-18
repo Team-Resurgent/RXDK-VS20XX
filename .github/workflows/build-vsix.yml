@@ -61,10 +61,10 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      # Packs RxdkVs.Package\TemplateSrc\* into ProjectTemplates\*.zip and stages the
-      # scaffold props/targets from samples\ into Scaffold\ -- both are IncludeInVSIX
-      # content the package build expects to exist.
-      - name: Stage project templates + scaffold
+      # Packs RxdkVs.Package\TemplateSrc\* into ProjectTemplates\*.zip -- IncludeInVSIX
+      # content the package build expects to exist. The MSBuild props/targets ship in the
+      # Xbox platform (RxdkVs.Package\VcPlatform), so nothing else is staged here.
+      - name: Stage project templates
         run: ./scripts/dev.ps1 templates
 
       - name: Build VSIX (Release)

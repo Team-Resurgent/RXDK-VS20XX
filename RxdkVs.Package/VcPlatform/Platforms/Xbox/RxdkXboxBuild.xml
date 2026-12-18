@@ -39,7 +39,7 @@
   <!-- ===== Compiler ===== -->
   <BoolProperty Name="RxdkExceptions" DisplayName="Enable C++ Exceptions"
                 Category="Compiler" Default="true"
-                Description="Compile C++ sources with exception support (-fexceptions). On by default — RXDK's C++ runtime supports real DWARF exceptions on the console. Set to false (-fno-exceptions) to drop the EH tables when a title never throws." />
+                Description="Compile C++ sources with exception support (-fexceptions). On by default — RXDK's C++ runtime supports real DWARF exceptions on the console. Set to false (-fno-exceptions) to drop the EH tables when a title never throws. Off also links the XDK's operator new, which returns NULL when memory runs out instead of throwing, and compiles C++ with -fcheck-new so the title's NULL checks after new are kept." />
 
   <BoolProperty Name="RxdkBuiltins" DisplayName="C Library Functions as Builtins"
                 Category="Compiler" Default="false"

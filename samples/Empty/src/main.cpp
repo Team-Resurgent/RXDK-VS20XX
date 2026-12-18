@@ -3,7 +3,7 @@
 // A starting point to add your own initialization.
 #include <xtl.h>
 
-void __cdecl main()
+int __cdecl main()
 {
     for (;;)
     {

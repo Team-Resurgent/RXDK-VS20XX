@@ -110,7 +110,7 @@ jobs:
       # Build the standalone installer (RXDK-VS-Setup.exe, then zipped to RXDK-VS-Setup.zip):
       # reuses the VSIX just built, stages the engine extracted from it + the Xbox MSBuild platform,
       # and runs Inno Setup 6 (installed on demand via winget/choco by the script). The installer
-      # does the full first-run setup (.NET 8, VSIX, Zig/tools/SDK/docs, Xbox platform, MSVC v143),
+      # does the full first-run setup (.NET 8, VSIX, LLVM/tools/SDK/docs, Xbox platform, MSVC v143),
       # so store-vs-installer users both land ready to build. The zip is the published asset --
       # a bare unsigned .exe trips the browser's "not commonly downloaded" warning.
       - name: Build installer (Inno Setup)

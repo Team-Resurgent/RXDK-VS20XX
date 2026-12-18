@@ -3,8 +3,8 @@
 ; One-stop setup so first use of the extension needs zero prerequisite steps:
 ;   1. Ensures the .NET 8 Desktop Runtime (the RXDK engine is framework-dependent net8).
 ;   2. Stages the RXDK engine to C:\ProgramData\RXDK\engine.
-;   3. Runs the engine's install-zig / install-tools / install-sdk / install-docs verbs so
-;      Zig, the host tools, the SDK and the docs are all present before VS opens. The XDK
+;   3. Runs the engine's install-llvm / install-tools / install-sdk / install-docs verbs so
+;      the LLVM toolchain, host tools, SDK and docs are all present before VS opens. The XDK
 ;      sample suite (install-samples) is optional -- an opt-out task checkbox, checked by default.
 ;   4. Installs the RXDK "Xbox" MSBuild platform into every VS 2022+ install (with the
 ;      RxdkPlatform.version stamp the extension checks) so Xbox projects load and build.
@@ -86,7 +86,7 @@ Source: "{#PayloadDir}\platform\*"; DestDir: "{app}\platform"; Flags: ignorevers
 Source: "{#PayloadDir}\{#VsixFileName}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "Icon.ico"; DestDir: "{app}"; Flags: ignoreversion
 
-; No env-var writes (the RXDK / RXDK_ZIG env vars stay honored only as an override for non-standard
+; No env-var writes (the RXDK env var stays honored only as an override for non-standard
 ; installs). Instead the chosen RXDK root is recorded in the registry so the build toolset
 ; (Rxdk.MsBuild.props $(Registry:) + RxdkToolTask) and the engine (RxdkPaths) find a custom location
 ; without an env var. A plain-VSIX / VS Code install writes no key and both fall back to
@@ -429,7 +429,7 @@ begin
     try
       EnsureDotNet8;
       InstallXboxPlatform;
-      RunEngineVerb('install-zig');
+      RunEngineVerb('install-llvm');
       RunEngineVerb('install-tools');
       RunEngineVerb('install-sdk');
       RunEngineVerb('install-docs');

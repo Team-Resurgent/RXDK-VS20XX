@@ -35,7 +35,7 @@ same on-disk layout (`%ProgramData%\RXDK`) and the same headers/libs from
 - **RXDK tool window** — set the devkit IP, warm-reboot, open the SDK / tools / docs
   folders, launch xbWatson and Xbox Neighborhood, browse the docs, and manage the
   installed components.
-- **One-click setup** — installs the host tools, SDK, docs, and the Zig toolchain
+- **One-click setup** — installs the host tools, SDK, docs, and the LLVM toolchain
   into `%ProgramData%\RXDK`, and shows the **installed vs available** version of each
   component with a per-component (and *Update All*) update button.
 - **VS2003 project import** — bring a classic XDK `.vcproj` / `.sln` forward to an
@@ -46,7 +46,7 @@ same on-disk layout (`%ProgramData%\RXDK`) and the same headers/libs from
 1. Install the VSIX from the [latest release](https://github.com/Team-Resurgent/RXDK-VS20XX/releases/latest)
    (or build it — see below), then restart Visual Studio.
 2. Open the **RXDK** tool window (View ▸ Other Windows ▸ RXDK, or the RXDK menu) and
-   click **Install Prerequisites**. This downloads the SDK, host tools, docs, and Zig.
+   click **Install Prerequisites**. This downloads the SDK, host tools, docs, and LLVM.
 3. **File ▸ New ▸ Project**, filter by the **Xbox** tag, and pick a template.
 4. Set your devkit IP in the tool window, then press **F5** to build, deploy, and debug.
 

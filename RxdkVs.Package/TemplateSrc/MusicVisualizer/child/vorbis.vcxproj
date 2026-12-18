@@ -41,7 +41,7 @@
   </PropertyGroup>
   <!-- The real AdditionalIncludeDirectories name can't be used here: see Rxdk.MsBuild.targets'
        ClCompile target for why RxdkAdditionalIncludeDirectories is the one that survives to the
-       actual zig cc invocation. -->
+       actual clang invocation. -->
   <ItemDefinitionGroup>
     <ClCompile>
       <RxdkAdditionalIncludeDirectories>include;vendor</RxdkAdditionalIncludeDirectories>

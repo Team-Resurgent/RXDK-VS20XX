@@ -2,7 +2,7 @@
 <VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
   <TemplateData>
     <Name>Original Xbox Font Scroller</Name>
-    <Description>Demoscene-style bitmap-font scroller using XFONT (in libxgraphics) - sine bounce, stretch-blit scaling, rainbow colour cycle. Builds with the RXDK clean-room Zig toolchain.</Description>
+    <Description>Demoscene-style bitmap-font scroller using XFONT (in libxgraphics) - sine bounce, stretch-blit scaling, rainbow colour cycle. Builds with the RXDK LLVM toolchain.</Description>
     <Icon>Icon.png</Icon>
     <ProjectType>VC</ProjectType>
     <ProjectSubType></ProjectSubType>

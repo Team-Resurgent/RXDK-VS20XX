@@ -2,7 +2,7 @@
 <VSTemplate Version="3.0.0" Type="Project" xmlns="http://schemas.microsoft.com/developer/vstemplate/2005">
   <TemplateData>
     <Name>Original Xbox Empty</Name>
-    <Description>Empty original Xbox title - an idle application that brings up nothing. A starting point for your own code. Builds with the RXDK clean-room Zig toolchain.</Description>
+    <Description>Empty original Xbox title - an idle application that brings up nothing. A starting point for your own code. Builds with the RXDK LLVM toolchain.</Description>
     <Icon>Icon.png</Icon>
     <ProjectType>VC</ProjectType>
     <ProjectSubType></ProjectSubType>

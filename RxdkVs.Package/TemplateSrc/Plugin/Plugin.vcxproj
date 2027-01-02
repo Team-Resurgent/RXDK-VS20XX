@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
-    <ProjectConfiguration Include="Debug|Xbox">
+    <ProjectConfiguration Include="Debug|Xbox.x86">
       <Configuration>Debug</Configuration>
-      <Platform>Xbox</Platform>
+      <Platform>Xbox.x86</Platform>
     </ProjectConfiguration>
-    <ProjectConfiguration Include="Release|Xbox">
+    <ProjectConfiguration Include="Release|Xbox.x86">
       <Configuration>Release</Configuration>
-      <Platform>Xbox</Platform>
+      <Platform>Xbox.x86</Platform>
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
@@ -22,12 +22,12 @@
     <ProjectName>$safeprojectname$</ProjectName>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox.x86'" Label="Configuration">
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>RXDK</PlatformToolset>
     <ConfigurationType>DynamicLibrary</ConfigurationType>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox.x86'" Label="Configuration">
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>RXDK</PlatformToolset>
     <ConfigurationType>DynamicLibrary</ConfigurationType>
@@ -37,15 +37,15 @@
   <ImportGroup Label="Shared" />
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros" />
-  <!-- plugin.def controls the export table; -Wl,--exclude-all-symbols keeps the
-       export list to exactly what the .def names (no auto-exported runtime symbols). -->
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox'">
+  <!-- plugin.def controls the export table; the linker is told to export nothing else, so the
+       export list is exactly what the .def names (no auto-exported runtime symbols). -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Xbox.x86'">
     <Link>
       <LibraryDependencies>libcd;libcppd;libkerneld</LibraryDependencies>
       <AdditionalOptions>%(AdditionalOptions) -Wl,--exclude-all-symbols "$(ProjectDir)plugin.def"</AdditionalOptions>
     </Link>
   </ItemDefinitionGroup>
-  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox'">
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Xbox.x86'">
     <Link>
       <LibraryDependencies>libc;libcpp;libkernel</LibraryDependencies>
       <AdditionalOptions>%(AdditionalOptions) -Wl,--exclude-all-symbols "$(ProjectDir)plugin.def"</AdditionalOptions>
